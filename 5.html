@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Credits</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: serif;
+  background:
+    radial-gradient(circle at top, #c4161c 0%, #3e0000 65%);
+  color: #ffdca8;
+}
+
+/* ชั้นแสงเบาๆ */
+.light-layer {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 25% 30%, rgba(255,215,0,0.12), transparent 60%),
+    radial-gradient(circle at 70% 75%, rgba(255,180,0,0.1), transparent 60%);
+  animation: glow 14s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: 0.5; }
+  to   { opacity: 1; }
+}
+
+/* ตัวเครดิต */
+.credit-item {
+  position: absolute;
+  max-width: 420px;
+  text-align: center;
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 2s ease, filter 2s ease;
+}
+
+.credit-item.show {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.credit-item img {
+  width: 200px;        /* ใหญ่กว่าข้อความชัดเจน */
+  max-width: 70vw;
+  margin: 0 auto 24px;
+  opacity: 0;
+  animation: fadeInOut 8s ease-in-out forwards;
+  filter:
+    drop-shadow(0 0 18px rgba(255,215,0,0.35));
+}
+
+.credit-item p {
+  font-size: 18px;
+  line-height: 1.8;
+  text-shadow: 0 0 10px rgba(255,215,0,0.4);
+}
+
+.chinese-frame {
+  position: fixed;
+  inset: 28px; /* ระยะจากขอบจอ */
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* เส้นหลัก */
+.chinese-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(255,215,0,0.55);
+  border-radius: 18px;
+  box-shadow:
+    0 0 12px rgba(255,215,0,0.25);
+     animation: frameGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes frameGlow {
+  from { box-shadow: 0 0 8px rgba(255,215,0,0.25); }
+  to   { box-shadow: 0 0 18px rgba(255,215,0,0.45); }
+}
+
+/* มุมจีน */
+.chinese-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left, rgba(255,215,0,0.8) 0 6px, transparent 7px),
+    radial-gradient(circle at top right, rgba(255,215,0,0.8) 0 6px, transparent 7px),
+    radial-gradient(circle at bottom left, rgba(255,215,0,0.8) 0 6px, transparent 7px),
+    radial-gradient(circle at bottom right, rgba(255,215,0,0.8) 0 6px, transparent 7px);
+  pointer-events: none;
+}
+@keyframes fadeInOut {
+  0%   { opacity: 0; }
+  20%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.back-btn:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 25px rgba(255,215,0,0.8),
+    0 14px 30px rgba(255,215,0,0.6);
+}
+.back-scroll {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    padding: 12px 18px;
+    border-radius: 30px;
+    background: linear-gradient(
+        to right,
+        rgba(120,0,0,0.95),
+        rgba(70,0,0,0.95)
+    );
+    color: #ffd700;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255,215,0,0.5);
+    box-shadow:
+        inset 0 0 15px rgba(255,215,0,0.2),
+        0 8px 25px rgba(0,0,0,0.6);
+    transition: 0.35s ease;
+}
+
+.back-scroll:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        inset 0 0 22px rgba(255,215,0,0.35),
+        0 15px 40px rgba(0,0,0,0.75);
+}
+
+.back-scroll {
+  z-index: 10;
+}
+
+</style>
+</head>
+
+<body>
+<div class="chinese-frame"></div>
+
+<div class="light-layer"></div>
+
+<div id="credit" class="credit-item"></div>
+
+<script>
+const credits = [
+  {
+    text: "ผลงานชิ้นนี้จัดทำขึ้น\nเพื่อถ่ายทอดแนวคิดและความเชื่อของคาลพิส",
+    image: "kungfu.png"
+  },
+  {
+    text: "ผ่านการออกแบบภาพ สี และการเคลื่อนไหว",
+    image: "3d.png"
+  },
+  {
+    text: "โดยอ้างอิงจากวัฒนธรรมและการตีความเชิงสร้างสรรค์",
+    image: "จีน.png"
+  },
+  {
+    text: "ผู้จัดทำ\nนาย ชาคริต พนาลิกุล",
+    image: "kungfu.png"
+  },
+  {
+    text: "สาขาวิชา\nเวทมนต์คาลพิส\nชั้นปีที่สอง",
+   
+  },
+   {
+    text: "แรงบันดาลใจของผลงานชิ้นนี้\nมาจากการผสมผสานระหว่างประสบการณ์ตอนเด็กของอั๊ว",
+  
+  },
+   {
+    text: "และการนำเสนอในรูปแบบดิจิทัล\nเพื่อให้ลื้อไม่น้ำลายฟูมปากก่อน",
+   
+  },
+   {
+    text: "ขอขอบคุณ\nลื้อหู้ที่ดูมาถึงตอนนี้\nและผู้ที่เข้าชมผลงานชิ้นนี้\nมา ณ ที่นี้",
+  
+  },
+   {
+    text: "ตอนนี้ออกไปซะนะ เธอไม่มีสิทธิ์อยู่ต่อละ รอไปจนกว่าจะวันที่17",
+  
+  }
+
+];
+
+const creditEl = document.getElementById("credit");
+let index = 0;
+
+function randomPosition() {
+  const x = Math.random() * 60 + 20; // 20% - 80%
+  const y = Math.random() * 50 + 20; // 20% - 70%
+  creditEl.style.left = x + "%";
+  creditEl.style.top = y + "%";
+  creditEl.style.transform = "translate(-50%, -50%)";
+}
+
+function showCredit() {
+  creditEl.classList.remove("show");
+
+  setTimeout(() => {
+    const item = credits[index];
+    creditEl.innerHTML = `
+      ${item.image ? `<img src="${item.image}">` : ""}
+      <p>${item.text.replace(/\n/g, "<br>")}</p>
+    `;
+
+    randomPosition();
+    creditEl.classList.add("show");
+
+    index = (index + 1) % credits.length;
+  }, 2000);
+}
+
+// วนลูป
+showCredit();
+setInterval(showCredit, 7000);
+</script>
+<div class="side-ornament left"></div>
+<div class="side-ornament right"></div>
+<a href="index.html" class="back-scroll">
+    <span class="icon">⟵</span>
+    <span class="text">ย้อนกลับสู่หน้าแรก</span>
+</a>
+</body>
+</html>

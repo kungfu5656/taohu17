@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunar New Year 2026</title>
+    <style>
+      
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+       
+            background-image: url('firecracker.png'); 
+            background-repeat: repeat;
+            background-size: 60px 60px;
+            opacity: 0.1;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+       
+        body::after {
+            content: '';
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid #ffd700;
+            pointer-events: none;
+            z-index: 20;
+            opacity: 0.5;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle, #b31217 0%, #3e0000 100%);
+            color: #ffd700;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            padding: 40px 20px;
+            border: 4px double #ffd700;
+            background: rgba(56, 1, 1, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(255, 215, 0, 0.2);
+            position: relative;
+            z-index: 5;
+        }
+
+       
+        .corner-decor {
+            position: absolute;
+            font-size: 45px;
+            z-index: 10;
+            filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
+        }
+        .top-left { top: -25px; left: -25px; }
+        .top-right { top: -25px; right: -25px; }
+        .bottom-left { bottom: -25px; left: -25px; }
+        .bottom-right { bottom: -25px; right: -25px; }
+
+        .profile-container {
+            margin: 10px auto 20px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid #ffd700;
+            overflow: hidden;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.7);
+            background: #3e0000;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .countdown-container {
+            margin: 30px 0;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        #timer {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            min-width: 60px;
+        }
+
+        .time-unit span {
+            font-size: 40px;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-fortune {
+            background: #ffd700;
+            color: #3e0000;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-fortune:hover:not(:disabled) {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px #ffd700;
+        }
+
+        .btn-fortune:disabled {
+            background: #555;
+            color: #888;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .envelope {
+            width: 75px;
+            height: 105px;
+            background: #e62117;
+            border: 2px solid #ffd700;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            cursor: pointer;
+            transition: 0.3s;
+            user-select: none;
+        }
+
+        .envelope:hover {
+            transform: translateY(-15px) rotate(5deg) scale(1.1);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+            background: #ff3e34;
+        }
+
+        .envelope-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .lantern {
+            position: fixed;
+            top: -10px;
+            font-size: 60px;
+            animation: swing 3s ease-in-out infinite alternate;
+            transform-origin: top center;
+            z-index: 15;
+            filter: drop-shadow(0 0 10px rgba(255, 50, 50, 0.5));
+        }
+        .lantern-left { left: 8%; }
+        .lantern-right { right: 8%; }
+
+        @keyframes swing {
+            from { transform: rotate(-12deg); }
+            to { transform: rotate(12deg); }
+        }
+
+        #click-count {
+            color: #fff;
+            font-size: 24px;
+            text-shadow: 0 0 5px #ffd700;
+        }
+
+        .cloud {
+    position: fixed;
+    width: 200px;
+    height: 100px;
+    background: url('cloud.png') no-repeat center / contain;
+    opacity: 0.08;
+    z-index: 2;
+    animation: floatCloud 40s linear infinite;
+}
+
+.cloud.c1 { top: 20%; left: -200px; animation-delay: 0s; }
+.cloud.c2 { top: 50%; left: -250px; animation-delay: 10s; }
+.cloud.c3 { top: 70%; left: -300px; animation-delay: 20s; }
+
+@keyframes floatCloud {
+    from { transform: translateX(0); }
+    to { transform: translateX(120vw); }
+}
+
+
+.container::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 25px;
+    background: linear-gradient(
+        120deg,
+        transparent 30%,
+        rgba(255,215,0,0.4),
+        transparent 70%
+    );
+    animation: shimmer 4s infinite;
+    z-index: -1;
+}
+
+@keyframes shimmer {
+    from { background-position: -300px; }
+    to { background-position: 300px; }
+}
+
+
+h2 {
+    letter-spacing: 2px;
+    text-shadow:
+        0 0 5px rgba(255,215,0,0.4),
+        0 0 15px rgba(255,0,0,0.3);
+}
+
+#status-msg {
+    font-size: 16px;
+    opacity: 0.9;
+    letter-spacing: 1px;
+}
+
+.lantern {
+    animation: swing 3s ease-in-out infinite alternate,
+               glow 2.5s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%,100% { filter: drop-shadow(0 0 5px rgba(255,50,50,0.5)); }
+    50% { filter: drop-shadow(0 0 15px rgba(255,80,80,0.9)); }
+}
+
+.side-decor {
+    position: fixed;
+    top: 15%;
+    bottom: 15%;
+    width: 40px;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        rgba(255,215,0,0.15) 0,
+        rgba(255,215,0,0.15) 10px,
+        transparent 10px,
+        transparent 25px
+      );
+    z-index: 3;
+    opacity: 0.6;
+}
+
+.side-decor.left {
+    left: 4%;
+    border-left: 2px solid rgba(255,215,0,0.4);
+}
+
+.side-decor.right {
+    right: 4%;
+    border-right: 2px solid rgba(255,215,0,0.4);
+}
+
+
+.chinese-text {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 120px;
+    color: rgba(255,215,0,0.08);
+    font-family: serif;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.chinese-text.left { left: 6%; }
+.chinese-text.right { right: 6%; }
+
+
+.side-cloud {
+    position: fixed;
+    top: 10%;
+    bottom: 10%;
+    width: 80px;
+    background: url('cloud.png') repeat-y center / contain;
+    opacity: 0.05;
+    z-index: 1;
+}
+
+.side-cloud.left { left: 0; }
+.side-cloud.right { right: 0; }
+
+
+.top-menu {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(62, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,215,0,0.4);
+    border-radius: 50px;
+    padding: 8px 20px;
+    z-index: 100;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.top-menu ul {
+    list-style: none;
+    display: flex;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+}
+
+.top-menu li {
+    cursor: pointer;
+    color: #ffd700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    opacity: 0.85;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+.top-menu li:hover {
+    opacity: 1;
+    text-shadow: 0 0 8px rgba(255,215,0,0.6);
+}
+
+    </style>
+</head>
+<body>
+
+<nav class="top-menu">
+  <ul>
+   <a href="index.html"></a><li data-target="home">🏮 หน้าแรก</li>
+    <a href="2.html"><li data-target="countdown">🧧 คาลพิสในประเทศจีนเป็นยังไง</li></a>
+   <a href="3.html"> <li data-target="blessing">✨ ความเชื่อเรื่องแมงมุมในจีน</li></a>
+    <a href="4.html"> <li data-target="intent">🎁 นมกล้วยในจีน</li></a>
+    <a href="5.html"><li data-target="fromme">❤️ เครดิต</li></a>
+  </ul>
+</nav>
+
+
+    <div class="lantern lantern-left">🏮</div>
+    <div class="lantern lantern-right">🏮</div>
+
+    <div class="container">
+        <div class="corner-decor top-left">🧨</div>
+        <div class="corner-decor top-right">🧨</div>
+        <div class="corner-decor bottom-left">🧧</div>
+        <div class="corner-decor bottom-right">🧧</div>
+
+        <header id="home">
+            <div class="profile-container">
+                <img src="tofu.png" alt="" class="profile-img">
+            </div>
+            <h2>สุขสันต์วันตรุษจีนนะคุณหู้</h2>
+        </header>
+
+        <section class="countdown-container" id="countdown">
+            <div id="timer">
+                <div class="time-unit"><span id="days">00</span>วัน</div>
+                <div class="time-unit"><span id="hours">00</span>ชม.</div>
+                <div class="time-unit"><span id="minutes">00</span>นาที</div>
+                <div class="time-unit"><span id="seconds">00</span>วิ</div>
+            </div>
+            <p id="status-msg">🧧 เร็วๆนี้จ้า วันที่ 17/2/2569 กลับมาใหม่น้า 🧧</p>
+            <button id="main-btn" class="btn-fortune" disabled>ยังไม่ถึงเวลาเปิดโชค</button>
+        </section>
+
+        <section class="envelope-section" id="blessing">
+            <h4 id="activity-title">กดอั่งเปารับพลังนำโชคสะสม: <span id="click-count">0</span></h4>
+            <div class="envelope-wrapper">
+                <div class="envelope" onclick="miniGame()">🧧</div>
+                <div class="envelope" onclick="miniGame()">🧧</div>
+                <div class="envelope" onclick="miniGame()">🧧</div>
+            </div>
+        </section>
+    </div>
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+<div class="cloud c3"></div>
+
+<div class="side-decor left"></div>
+<div class="side-decor right"></div>
+
+<div class="chinese-text left">福</div>
+<div class="chinese-text right">春</div>
+
+    <script>
+        const TEST_MODE = true; // true = เปิดทดสอบ, false = ใช้จริง
+
+        const targetDate = new Date("Feb 17, 2026 00:00:00").getTime();
+
+        const updateTimer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+            if (document.getElementById("days")) {
+                document.getElementById("days").innerText = d.toString().padStart(2, '0');
+                document.getElementById("hours").innerText = h.toString().padStart(2, '0');
+                document.getElementById("minutes").innerText = m.toString().padStart(2, '0');
+                document.getElementById("seconds").innerText = s.toString().padStart(2, '0');
+            }
+
+            if (distance < 0 || TEST_MODE) {
+                clearInterval(updateTimer);
+                document.getElementById("timer").innerHTML = "🎉 เฮง เฮง เฮง! 🎉";
+                document.getElementById("status-msg").innerText = "วันตรุษจีนแล้ว! ขอให้มีความสุขมากๆ นะ";
+                const btn = document.getElementById("main-btn");
+                btn.disabled = false;
+                btn.innerText = "เปิดคำทำนายและรับพร";
+            }
+        }, 1000);
+
+        let count = 0;
+        function miniGame() {
+            count++;
+            document.getElementById("click-count").innerText = count;
+            createFallingEnvelope(); 
+            
+            if(count === 10) {
+                alert("โอ้โห! สะสมโชคได้ 10 แต้มแล้ว ขอให้ปีนี้เฮงๆ");
+            }
+        }
+
+        function createFallingEnvelope() {
+            const envelope = document.createElement('div');
+            envelope.innerText = '🧧';
+            envelope.style.position = 'fixed';
+            envelope.style.left = Math.random() * 100 + 'vw';
+            envelope.style.top = '-50px';
+            envelope.style.fontSize = Math.random() * 20 + 20 + 'px';
+            envelope.style.transition = 'transform 3s linear, opacity 3s';
+            envelope.style.zIndex = '1000';
+            document.body.appendChild(envelope);
+
+            setTimeout(() => {
+                envelope.style.transform = `translateY(110vh) rotate(${Math.random() * 360}deg)`; 
+                envelope.style.opacity = '0';
+            }, 100);
+
+            setTimeout(() => envelope.remove(), 3000);
+        }
+
+        document.getElementById("main-btn").onclick = function() {
+    if(!this.disabled) {
+        window.location.href = "6.html"; 
+    }
+}
+
+        document.querySelectorAll('.top-menu li').forEach(item => {
+  item.onclick = () => {
+    const target = document.getElementById(item.dataset.target);
+    if(target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+});
+
+    </script>
+</body>
+</html>

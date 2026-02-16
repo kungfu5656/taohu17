@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คำอวยพร</title>
+
+<style>
+
+/* ---------- พื้นหลังเหมือนหน้าเดิม ---------- */
+body{
+margin:0;
+font-family:'Segoe UI',Tahoma,sans-serif;
+background:
+radial-gradient(circle at top,#c4161c 0%,#3e0000 65%),
+url('cloud.png');
+background-size:cover,180px;
+color:#ffd700;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+
+}
+
+/* ทำบรรยากาศกลางคืน */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.65));
+  pointer-events:none;
+  z-index:-1;
+}
+
+
+/* ---------- กล่องหลัก ---------- */
+.container{
+width:90%;
+max-width:650px;
+padding:40px 25px;
+background:linear-gradient(to bottom,rgba(90,0,0,.95),rgba(56,1,1,.95));
+border:4px double #ffd700;
+border-radius:22px;
+box-shadow:0 0 40px rgba(0,0,0,.8),inset 0 0 25px rgba(255,215,0,.2);
+text-align:center;
+}
+
+/* ---------- ข้อความ ---------- */
+#chat{
+font-size:18px;
+line-height:1.8;
+color:#ffe9a8;
+min-height:80px;
+margin-bottom:30px;
+}
+
+/* ---------- ปุ่ม ---------- */
+.choice{
+display:block;
+width:100%;
+margin:10px 0;
+padding:14px;
+border-radius:40px;
+border:1px solid rgba(255,215,0,.6);
+background:rgba(120,0,0,.9);
+color:#ffd700;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+.choice:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px #ffd700;
+}
+
+/* ---------- popup ---------- */
+.popup{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.7);
+backdrop-filter:blur(6px);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.popup-box{
+padding:50px 40px;
+max-width:420px;
+background:linear-gradient(to bottom,#7a0000,#380101);
+border:3px solid #ffd700;
+border-radius:25px;
+box-shadow:0 0 60px rgba(255,215,0,.6);
+text-align:center;
+animation:popupShow .6s ease;
+}
+
+.popup-box h2{
+margin-bottom:20px;
+text-shadow:0 0 15px gold;
+}
+
+@keyframes popupShow{
+from{opacity:0;transform:scale(.7)}
+to{opacity:1;transform:scale(1)}
+}
+
+/* ---------- ปุ่มปิด ---------- */
+.close-btn{
+margin-top:25px;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:#ffd700;
+color:#3e0000;
+font-weight:bold;
+cursor:pointer;
+}
+#lanterns{
+  position:fixed;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.lantern{
+  position:absolute;
+  font-size:40px;
+  opacity:0.7;
+  filter:
+    drop-shadow(0 0 10px rgba(255,120,0,.8))
+    drop-shadow(0 0 30px rgba(255,160,0,.6))
+    drop-shadow(0 0 60px rgba(255,200,0,.4));
+
+  animation:floatLantern linear infinite, flicker 3s infinite;
+}
+@keyframes flicker{
+  0%,100%{filter:
+    drop-shadow(0 0 10px rgba(255,120,0,.8))
+    drop-shadow(0 0 30px rgba(255,160,0,.6))
+    drop-shadow(0 0 60px rgba(255,200,0,.4));
+  }
+  50%{filter:
+    drop-shadow(0 0 20px rgba(255,140,0,1))
+    drop-shadow(0 0 50px rgba(255,180,0,.8))
+    drop-shadow(0 0 80px rgba(255,220,0,.6));
+  }
+}
+
+.lantern::before{
+  content:"";
+  position:absolute;
+  width:80px;
+  height:80px;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,180,0,.4),transparent 70%);
+  z-index:-1;
+}
+
+@keyframes floatLantern{
+  from{
+    transform:translateY(100vh);
+    opacity:0;
+  }
+  20%{opacity:0.8}
+  to{
+    transform:translateY(-10vh);
+    opacity:0;
+  }
+}
+.btn-fortune{
+  padding:18px 40px;
+  border:none;
+  border-radius:12px;
+  font-size:18px;
+  cursor:pointer;
+
+  background:linear-gradient(45deg,#b30000,#ff0000);
+  color:#ffd700; /* ทอง */
+
+  border:2px solid #ffd700;
+
+  transition:0.3s;
+
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.btn-fortune:hover{
+  transform:translateY(-3px);
+  box-shadow:0 20px 50px rgba(255,215,0,0.4);
+}
+.border-pattern{
+  position:relative;
+}
+
+.border-pattern::before{
+  content:"";
+  position:absolute;
+  inset:-8px;
+  border-radius:24px;
+
+  background:
+  repeating-linear-gradient(
+    45deg,
+    #d4af37,
+    #d4af37 10px,
+    #b8962e 10px,
+    #b8962e 20px
+  );
+
+  z-index:-1;
+}
+
+.fog{
+  position:fixed;
+  inset:0;
+  background:
+    url("cloud.png") repeat,
+    radial-gradient(circle at bottom, rgba(0,0,0,0.5), transparent 60%);
+  opacity:.15;
+  animation:fogMove 60s linear infinite;
+  pointer-events:none;
+  z-index:-1;
+}
+
+@keyframes fogMove{
+  from{background-position:0 0,0 0}
+  to{background-position:500px 0,0 0}
+}
+
+#stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.star{
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:#ffd700;
+  border-radius:50%;
+  opacity:.8;
+  animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+  0%,100%{opacity:.3}
+  50%{opacity:1}
+}
+
+
+</style>
+</head>
+
+<body>
+    <div id="stars"></div>
+
+    <div class="fog"></div>
+<div id="lanterns"></div>
+<div class="container chinese-card border-pattern">
+<h2>🎊 รับคำอวยพรตรุษจีน 🎊</h2>
+
+<div id="chat"></div>
+<div id="choices"></div>
+</div>
+
+<!-- popup -->
+<div id="popup" class="popup">
+<div class="popup-box">
+<h2>🧧 新年快乐 🧧</h2>
+<p>
+ตรุษจีนนี้ขอให้เป็นตรุษจีนที่มีความสุขมากๆเลยนะ^^<br>
+โชคดีเรื่องการเงิน เพื่อน สุขภาพ และฟงแฟนนะจ้ะ<br>
+ถึงต้นปีที่ผ่านมาเธอจะเจอแต่เรื่องที่ทำให้หนักใจ<br>
+หลังจากนี้แหละเธอจะเจออีกเยอะะ<br>
+ล้อเล่นน หลังจากนี้ไม่ว่าจะเกิดอะไรขึ้น ทุกคนจะอยู่ข้างเธอเสมอเลยนะ<br>
+ขอให้ทุกอย่างที่หวังสมหวังนะ✨
+</p>
+<button class="close-btn" onclick="closePopup()">ขอบคุณจ้าาา</button>
+</div>
+</div>
+
+<script>
+const container=document.getElementById("lanterns");
+
+function createLantern(){
+  const l=document.createElement("div");
+  l.className="lantern";
+  l.innerText="🏮";
+
+  l.style.left=Math.random()*100+"vw";
+  l.style.animationDuration=(10+Math.random()*10)+"s";
+
+  container.appendChild(l);
+  setTimeout(()=>l.remove(),20000);
+}
+
+setInterval(createLantern,2000);
+
+/* ---------- บทสนทนา ---------- */
+const story=[
+
+// 0 — คำถามที่ 1
+{
+text:"สุขสันต์วันตรุษจีนนะคุณหู้ นี้ก็รอบสามแล้วใช่มั้ยที่ฟูเขียนเว็บให้ แล้ววันนี้เป็นไงบ้างล่ะมีความสุขมั้ย",
+choices:[
+{label:"มีความสุขมากก(มีเด็กอยู่ข้างกายแล้วด้วยนั้นแหละะ)",next:1},
+{label:"ก็นิดนึง ไม่ได้รู้สึกอะไรขนาดนั้นอะคุณ",next:1},
+{label:"ไม่ต้องยุ่งน่าปะป๊า",badText:"เห้ย อั๊วไม่เคยสอนลื้อพูดแบบนี้😤 หลังจากนี้เราไม่ใช่พ่อลูกกัน ออกไป๊ ไม่ให้พรด้วย"},
+]
+},
+
+// 1 — คำถามที่ 2
+{
+text:"หื้ม หรอจ้ะ แล้วเรื่องฟงแฟนล่ะ ลื้อเป็นไงบ้าง มีชงมีโชคเหมือนเขามั้ยจ้ะ",
+choices:[
+{label:"แหมระดับอั๊วน้าา ควงมาสิบกว่าคนแล้ว เต็มสต๊อกเลยแหละ",next:2},
+{label:"ก็ดีนะคุณ ช่วงนี้ก็ขาขึ้นด้วย มีความสุขกับน้องเขามักๆ",next:2},
+{label:"ก็โชคดีกว่าเธอน่ะ ฉันมีเด็กแล้วสักวันฉันจะทิ้งเธอไป",badText:"ได้ พูดงี้ใช่ปะ งั้นเธอก็ไปเถอะ ฉันจะทิ้งเธอตอนนี้แหละ บาย"},
+]
+},
+
+// 2 — คำถามที่ 3
+{
+text:"หึ สุดท้ายก็เป็นเจ้าชู้ที่ทิ้งฉันไปคนเดียว แล้วช่วงนี้อาการเป็นไงบ้างล่ะ สุขภาพจิตดีขึ้นมั้ยคุณ",
+choices:[
+{label:"ดีขึ้นน้า ก็หลังจากที่มีพวกเธอมา ฉันก็เริ่มอาการดีขึ้นเรื่อยๆ",next:3},
+{label:"ช่วงนี้ก็ทรงๆน่ะคุณ อาจเพราะยังไม่มีอะไรก็ได้",next:3},
+{label:"ไม่รู้",badText:"เค"},
+]
+},
+
+// 3 — คำถามที่ 4
+{
+text:"งั้นหรอ แล้วในใจตอนนี้หวังอังเปาไว้กี่บาทล่ะะ",
+choices:[
+{label:"จริงๆฉันก็ไม่ได้หวังอะไรเยอะน้าา แต่ถ้าได้สักร้อยสองร้อยก็คงจะชื่นใจไม่น้อย",next:4},
+{label:"ฉันจะเอาให้หมดตัวเลย ฉันโลภ ฉันอยากกินคาลพิส",badText:"เธอไม่ใช่ลูกของฉัน ลูกของฉันไม่ใช่นิสัยแบบนี้ ออกไปเดี๋ยวนะนังปีศาจร้าย ฉันจะเรียกมังกรมางับหัวระเบิดเลย"},
+]
+},
+
+// 4 — คำถามที่ 5
+{
+text:"นั้น แอบโลภนะเราอะ ตอนนี้ก็ใกล้ถึงเวลาแล้ว",
+choices:[
+{label:"หืม ใกล้ถึงเวลาอะไรหรอ",next:5},
+{label:"แพล่มอะไร คิดว่าเป็นพระเอกอนิเมะหรอ",badText:"เห้ย หลายรอบและ อย่าอยู่เลย อากะ🔴 อาโอะ🔵 ผสมผสานกัน🔴🔵 มุราซากิ👉🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣🟣"},
+]
+},
+
+// 5 — คำถามที่ 6 (สุดท้ายก่อนอวยพร)
+{
+text:"เวลารับพรไงจ้ะ พร้อมรับคำอวยพรไหม?",
+choices:[
+{label:"พร้อมแล้ว",next:"end"}
+]
+}
+
+];
+
+let step=0;
+
+function render(){
+document.getElementById("chat").innerText=story[step].text;
+
+function badEnding(message){
+
+document.getElementById("chat").innerText=message;
+
+document.getElementById("choices").innerHTML="";
+
+}
+
+
+const choicesDiv=document.getElementById("choices");
+choicesDiv.innerHTML="";
+
+story[step].choices.forEach(choice=>{
+const btn=document.createElement("button");
+btn.className="choice";
+btn.innerText=choice.label;
+btn.onclick=()=>{
+  btn.onclick=()=>{
+
+// ถ้าเป็น bad ending
+if(choice.badText){
+badEnding(choice.badText);
+return;
+}
+
+if(choice.next==="end"){
+showPopup();
+}else{
+step=choice.next;
+render();
+}
+
+};
+
+if(choice.next==="end"){
+showPopup();
+}else{
+step=choice.next;
+render();
+}
+};
+choicesDiv.appendChild(btn);
+});
+}
+
+render();
+
+/* ---------- popup ---------- */
+function showPopup(){
+document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+const starContainer=document.getElementById("stars");
+
+for(let i=0;i<40;i++){
+  const s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDelay=Math.random()*3+"s";
+  starContainer.appendChild(s);
+}
+
+</script>
+
+</body>
+</html>

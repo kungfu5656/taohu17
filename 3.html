@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ความหมายของซองแดง</title>
+
+<style>
+/* ====== พื้นหลังหลัก ====== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background:
+        radial-gradient(circle at top, #b01218 0%, #3a0000 65%),
+        url('cloud.png');
+    background-size: cover, 180px;
+    background-attachment: fixed;
+    color: #ffe9a8;
+}
+
+/* ====== เวที ====== */
+.page-section {
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 40px 30px;
+    position: relative;
+}
+
+/* แสงเวที */
+.page-section::before {
+    content: '';
+    position: absolute;
+    inset: -80px;
+    background: radial-gradient(circle, rgba(255,215,0,0.10), transparent 70%);
+    filter: blur(45px);
+    z-index: -2;
+}
+
+/* ====== กล่องเนื้อหา ====== */
+.content-box {
+    background: linear-gradient(
+        to bottom,
+        rgba(90, 0, 0, 0.96),
+        rgba(55, 0, 0, 0.96)
+    );
+    border-radius: 22px;
+    padding: 35px 30px;
+    border: 2px solid rgba(255,215,0,0.45);
+    box-shadow:
+        inset 0 0 25px rgba(255,215,0,0.18),
+        0 20px 50px rgba(0,0,0,0.7);
+    position: relative;
+    animation: fadeInUp 1.2s ease;
+    overflow: hidden;
+}
+
+/* ลายพื้นหลังในกล่อง */
+.content-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at top, rgba(255,215,0,0.2), transparent 60%),
+        url('cloud.png') repeat;
+    background-size: cover, 140px;
+    opacity: 0.08;
+    z-index: -1;
+}
+
+/* ====== หัวข้อ ====== */
+.section-title {
+    text-align: center;
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    color: #ffd700;
+    text-shadow:
+        0 0 10px rgba(255,215,0,0.7),
+        0 0 18px rgba(255,0,0,0.4);
+}
+
+.gold-line {
+    width: 140px;
+    height: 3px;
+    margin: 14px auto 30px;
+    background: linear-gradient(to right, transparent, #ffd700, transparent);
+    box-shadow: 0 0 14px rgba(255,215,0,0.7);
+    animation: glowLine 3s ease-in-out infinite;
+}
+
+/* ====== เนื้อหา ====== */
+.content-box p {
+    font-size: 16px;
+    line-height: 1.95;
+    margin-bottom: 18px;
+}
+
+.highlight {
+    color: #ffd700;
+    text-shadow: 0 0 6px rgba(255,215,0,0.6);
+}
+
+/* ====== ตัวอักษรมงคล ====== */
+.symbol-center {
+    text-align: center;
+    font-size: 88px;
+    margin: 10px 0 18px;
+    color: rgba(255,215,0,0.18);
+    text-shadow: 0 0 18px rgba(255,215,0,0.45);
+}
+
+/* ====== คำปิด ====== */
+.closing {
+    margin-top: 28px;
+    font-style: italic;
+    text-align: center;
+    opacity: 0.95;
+}
+
+/* ====== ปุ่มย้อนกลับ ====== */
+.back-scroll {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    padding: 12px 18px;
+    border-radius: 30px;
+    background: linear-gradient(
+        to right,
+        rgba(120,0,0,0.95),
+        rgba(70,0,0,0.95)
+    );
+    color: #ffd700;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255,215,0,0.5);
+    box-shadow:
+        inset 0 0 15px rgba(255,215,0,0.2),
+        0 8px 25px rgba(0,0,0,0.6);
+    transition: 0.35s ease;
+}
+
+.back-scroll:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        inset 0 0 22px rgba(255,215,0,0.35),
+        0 15px 40px rgba(0,0,0,0.75);
+}
+
+/* ====== แอนิเมชัน ====== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowLine {
+    0%,100% { box-shadow: 0 0 8px rgba(255,215,0,0.5); }
+    50% { box-shadow: 0 0 20px rgba(255,215,0,0.9); }
+}
+</style>
+</head>
+
+<body>
+
+<section class="page-section">
+    <div class="content-box">
+
+        <h2 class="section-title">แมงมุม…ไม่ใช่แค่สัตว์มีพิษ</h2>
+        <div class="gold-line"></div>
+
+        <p>
+            <span class="highlight">แมงมุม</span> หรือที่เรียกว่า <strong>spider</strong>
+            ในวัฒนธรรมจีนโบราณก่อนที่อั๊วจะเกิด ทุกคนยังไม่รู้จักว่าแมงมุมคืออะไร จนมีนักวิทยาศาสตร์นาม กงกงอาบาตาบึ้ม 
+        </p>
+
+        <p>
+            มาทำการทดลองเอาคาลพิสรสศาสตร์มืดกรอกปากตำรวจท่านนึง
+            <br>
+
+ทำให้ผู้นั้นกลายเป็นสิ่งมีชีวิตคล้ายแมงมุม มาไล่ถล่มเมือง จนถึงคราที่อั๊วอายุหนึ่งปี อั๊วก็ได้ทำงานบีบคอสิ่งนั้น และแยกพลังออกมา จึงเป็นเหตุให้เจอแมงมุมตัวเล็กๆตามโลก
+        </p>
+
+        <div class="symbol-center">🧧</div>
+
+        <p>
+            ความหมายสองด้าน (หยิน–หยาง)
+
+แบบจีนดั้งเดิมมักมองทุกอย่างมีสองด้าน
+
+แมงมุมจึงมีทั้ง:
+
+ด้านดี → โชค ความสุข
+
+ด้านลบ → สิ่งลึกลับ ความมืด คาลพิสรสพิษ
+        </p>
+
+        <p>
+            และแมงมุมชอบกัดคอคนกินคาลพิส
+        </p>
+
+        
+
+    </div>
+</section>
+
+<a href="index.html" class="back-scroll">
+    <span class="icon">⟵</span>
+    <span class="text">ย้อนกลับสู่หน้าแรก</span>
+</a>
+
+</body>
+</html>
